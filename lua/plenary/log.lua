@@ -9,6 +9,8 @@
 
 local Path = require "plenary.path"
 
+local if_nil = vim.nonnil or vim.F.if_nil  -- Remove after nvim 0.12 
+
 local p_debug = vim.fn.getenv "DEBUG_PLENARY"
 if p_debug == vim.NIL then
   p_debug = false
@@ -79,7 +81,7 @@ local unpack = unpack or table.unpack
 log.new = function(config, standalone)
   config = vim.tbl_deep_extend("force", default_config, config)
 
-  local outfile = vim.F.if_nil(
+  local outfile = if_nil(
     config.outfile,
     Path:new(vim.api.nvim_call_function("stdpath", { "log" }), config.plugin .. ".log").filename
   )

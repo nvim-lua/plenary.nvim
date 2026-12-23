@@ -9,7 +9,7 @@ local Border = require "plenary.window.border"
 local Window = require "plenary.window"
 local utils = require "plenary.popup.utils"
 
-local if_nil = vim.F.if_nil
+local if_nil = vim.nonnil or vim.F.if_nil  -- Remove after nvim 0.12 
 
 local popup = {}
 

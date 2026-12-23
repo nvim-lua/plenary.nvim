@@ -11,6 +11,8 @@ Border._default_thickness = {
   left = 1,
 }
 
+local if_nil = vim.nonnil or vim.F.if_nil  -- Remove after nvim 0.12 
+
 local calc_left_start = function(title_pos, title_len, total_width)
   if string.find(title_pos, "W") then
     return 0
@@ -230,7 +232,7 @@ function Border:__align_calc_config(content_win_options, border_win_options)
     height = content_win_options.height + thickness.top + thickness.bot,
     zindex = content_win_options.zindex or 50,
     noautocmd = content_win_options.noautocmd,
-    focusable = vim.F.if_nil(border_win_options.focusable, false),
+    focusable = if_nil(border_win_options.focusable, false),
     border = "none",
   }
 
